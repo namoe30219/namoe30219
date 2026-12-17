@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>맨유, 부동의 1위</title>
+<style>
+:root{--red:#d7193f;--gold:#f2c86b;--line:#303b4b;--muted:#9ba8b9;--green:#54d69a;--purple:#b66cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#4a1626 0,#151923 42%,#090c12 100%);color:#f6f7fb;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}
+header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 max(12px,calc((100vw - 1140px)/2));background:#090c12ee;border-bottom:1px solid #ffffff12;position:sticky;top:0;z-index:9;backdrop-filter:blur(12px)}.brand{font-weight:1000;font-size:14px}.brand b{color:#ff536f}.wallet{display:flex;gap:12px;color:var(--gold);font-size:12px;font-weight:900}
+main{max-width:1140px;margin:14px auto;padding:0 12px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:10px}.eyebrow{color:var(--gold);font-size:9px;letter-spacing:2px;font-weight:900}.intro h1{font-size:clamp(18px,3.4vw,28px);margin:2px 0}.season{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:158px minmax(0,1fr) 200px;gap:10px}.panel{background:linear-gradient(145deg,#1e2430,#131820);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px #0005}.side{padding:8px}.side h3{font-size:9px;color:var(--muted);letter-spacing:1px;margin:2px 4px 8px}.nav{width:100%;display:flex;align-items:center;gap:7px;padding:9px 7px;margin:2px 0;border:0;border-radius:8px;background:transparent;color:#dce2ed;text-align:left;font-weight:800;font-size:12px;cursor:pointer}.nav span{width:18px;text-align:center}.nav:hover,.nav.active{background:linear-gradient(100deg,#d7193f,#8d1029);color:#fff}
+.center{padding:12px;min-height:500px}.hero{height:180px;border-radius:11px;background:linear-gradient(115deg,#4c0e1d,#b20f30 55%,#420d1b);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:260px;height:260px}.hero:after{width:180px;height:180px}.heroInner{position:relative;z-index:1}.crest{width:64px;height:76px;filter:drop-shadow(0 5px 7px #0009)}.hero h2{margin:5px 0 0;font-size:clamp(18px,3.2vw,26px)}.hero p{margin:0;color:#f9dbe2;font-size:9px;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.stat{padding:8px;background:#10151e;border:1px solid var(--line);border-radius:9px}.stat small{display:block;color:var(--muted);font-size:9px}.stat strong{font-size:16px}.redText{color:#ff637e}
+.match{display:flex;align-items:center;justify-content:space-around;background:#10151e;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}.club{text-align:center;font-weight:900;font-size:11px}.club .mark{display:block;font-size:22px}.vs{font-weight:1000;color:var(--muted);font-size:14px}
+button{font:inherit}button.primary{width:100%;margin-top:8px;padding:11px;border:0;border-radius:9px;background:linear-gradient(100deg,#ef244a,#9e102b);color:#fff;font-weight:950;cursor:pointer}button.primary:hover{filter:brightness(1.08)}.smallbtn{background:#293241;border:1px solid #435066;color:#eef2f8;padding:6px 9px;border-radius:6px;font-weight:800;font-size:11px;cursor:pointer}.smallbtn:hover{border-color:var(--gold)}button:disabled{opacity:.4;cursor:not-allowed}
+.subtle{font-size:10px;color:var(--muted)}.rightbox{padding:9px}.rightbox h3{font-size:12px;margin:0 0 6px}.rankrow{display:flex;align-items:center;gap:4px;padding:5px 3px;border-bottom:1px solid #ffffff08;font-size:10px}.rankrow.me{background:#86132b;border-radius:5px;font-weight:900}.ranknum{width:13px;color:var(--muted)}.teamlogo{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;font-size:6px;font-weight:1000;color:#fff;border:1px solid #ffffff28}.teamname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}.pagehead h2{font-size:16px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:7px}
+.player{background:#10151e;border:2px solid #d7193f;border-radius:9px;padding:8px}.player h4{margin:4px 0 1px;font-size:12px}.player.silver{border-color:#c5d1df}.player.gold{border-color:#f2c86b;box-shadow:0 0 10px #f2c86b33}.player.legend{border-color:#fff;box-shadow:0 0 10px #fff5}.player.world{border-color:#f2c86b;box-shadow:0 0 14px #f2c86b66}.player.evo1{border-color:#d5a7ff;box-shadow:0 0 10px #d5a7ff55}.player.evo2{border-color:#7950d8;box-shadow:0 0 12px #7950d877}
+.pos{font-size:9px;color:var(--gold);font-weight:900}.ovr{font-size:20px;font-weight:1000}.sellPrice{font-size:10px;color:#8ecf9a;font-weight:800;margin-top:2px}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.tabs button{padding:6px 10px;border-radius:6px;background:#242d3b;color:#e8edf5;border:1px solid #3a4658;cursor:pointer;font-size:11px}.tabs button.selected{background:#a61230;border-color:#e22b4d}
+.table-row{display:grid;grid-template-columns:18px 20px minmax(0,1fr) 26px 22px 22px 30px;gap:2px;align-items:center;padding:6px 2px;border-bottom:1px solid #ffffff08;font-size:10px}.table-row.head{color:var(--muted);font-size:9px;font-weight:900}.table-row.me{background:#87142a;border-radius:5px;font-weight:900}
+.stadium{height:280px;position:relative;overflow:hidden;margin:8px 0;background:linear-gradient(90deg,#18583a,#23764b,#18583a);border:3px solid #e0e4d4;border-radius:10px}.stadium:before{content:"";position:absolute;inset:7px;border:2px solid #ffffff80}.stadium:after{content:"";position:absolute;top:7px;bottom:7px;left:50%;border-left:2px solid #ffffff80}.midcircle{position:absolute;width:64px;height:64px;left:calc(50% - 32px);top:calc(50% - 32px);border:2px solid #ffffff80;border-radius:50%}.box{position:absolute;top:25%;height:50%;width:14%;border:2px solid #ffffff80}.box.l{left:7px;border-left:0}.box.r{right:7px;border-right:0}.goal{position:absolute;top:39%;height:22%;width:6px;border:2px solid #fff}.goal.l{left:0;border-left:0}.goal.r{right:0;border-right:0}
+.goalFlash{animation:goalPulse .65s ease 2}@keyframes goalPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.65)}}@keyframes championPop{from{transform:scale(.95)}to{transform:scale(1.06)}}
+.actor{position:absolute;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:7px;font-weight:1000;border:2px solid #fff;box-shadow:0 2px 4px #0007;z-index:2;transform:translate(-50%,-50%);transition:left .3s cubic-bezier(.25,.8,.25,1),top .3s cubic-bezier(.25,.8,.25,1)}.actor.home{background:#d7193f;color:#fff}.actor.away{background:#f0f1f4;color:#202735}.ball{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #161a1d;z-index:4;transform:translate(-50%,-50%);transition:left .24s cubic-bezier(.22,.8,.2,1),top .24s cubic-bezier(.22,.8,.2,1);left:50%;top:50%}
+.matchhead{display:flex;align-items:center;justify-content:space-between}.scoreline{display:flex;justify-content:center;align-items:center;gap:14px;font-weight:900;margin:8px 0}.scoreline strong{font-size:24px}.speedbar button{background:#273142;border:1px solid #45536a;color:#fff;padding:4px 8px;border-radius:5px;cursor:pointer;font-weight:900;font-size:11px;margin-left:3px}.speedbar button.on{background:#c8102e}.commentary{background:#10151e;border:1px solid var(--line);padding:8px;border-radius:8px;text-align:center;font-weight:800;min-height:36px;font-size:12px}.clock{color:var(--gold);font-weight:950}
+.result{text-align:center;padding:18px 6px}.result .score{font-size:44px;font-weight:1000;margin:8px}.notice{margin-top:8px;padding:9px;border:1px solid #6a4652;background:#2a2029;border-radius:8px;color:#ffe0e6;font-size:12px}
+.tacticsWrap{max-width:460px;margin:0 auto}
+.formationBoard{position:relative;height:310px;width:100%;margin:6px auto;background:linear-gradient(90deg,#145337,#1f7049);border:3px solid #d8dcc8;border-radius:10px}
+.formationBoard:before{content:'';position:absolute;inset:0 0 50%;border-bottom:2px solid #ffffff55}
+.formationPlayer{position:absolute;transform:translate(-50%,-50%);background:#f0f1ec;color:#151a22;border:2px solid #d7193f;border-radius:6px;padding:3px 2px;min-width:46px;max-width:60px;text-align:center;font-size:8px;line-height:1.12;font-weight:900;z-index:2;cursor:pointer;user-select:none;transition:box-shadow .12s,outline .12s}
+.formationPlayer.selected{outline:3px solid #f2c86b;box-shadow:0 0 14px #f2c86b77;z-index:5}
+.formationPlayer.legend{border-color:#fff}.formationPlayer.world{border-color:#f2c86b}.formationPlayer.evo1,.formationPlayer.evo2{border-color:#b66cff}
+.formationPlayer small{display:block;color:#a20f2c;font-size:7px}
+.benchGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;max-height:180px;overflow-y:auto}
+.benchItem{background:#111722;border:1px solid #435066;border-radius:7px;padding:7px 5px;font-size:10px;cursor:pointer;text-align:center;transition:border-color .12s,background .12s}
+.benchItem:hover{border-color:var(--gold)}.benchItem.selected{border-color:#f2c86b;background:#2a2210}.benchItem.inXI{opacity:.4}
+.selHint{background:#1a2433;border:1px solid #3a4a5e;border-radius:7px;padding:7px;margin:6px 0;font-size:11px;text-align:center;color:#c5d0e0}
+.packGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.packBox{background:linear-gradient(160deg,#1a2230,#10151e);border:2px solid #435066;border-radius:10px;padding:12px 6px;text-align:center;cursor:pointer;transition:transform .12s,border-color .12s}
+.packBox:hover{transform:translateY(-2px);border-color:var(--gold)}.packBox .emoji{font-size:32px;display:block}.packBox .label{font-weight:900;font-size:11px}.packBox .price{color:var(--gold);font-weight:900;font-size:11px}.packBox .pity{font-size:9px;color:var(--muted)}
+.packBox.bronze{border-color:#a67c52}.packBox.silver{border-color:#c5d1df}.packBox.gold{border-color:#f2c86b}.packBox.legend{border-color:#b66cff}
+.offerGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.offer{background:#10151e;border:1px solid #435066;border-radius:8px;padding:8px;text-align:center;font-size:11px}.offer b{display:block;margin:3px 0}
+.trainingWrap{max-width:340px;margin:0 auto}
+.trainingField{height:360px;width:100%;margin:6px auto;background:repeating-linear-gradient(0deg,#1a6540 0 36px,#1c6e45 36px 72px);border:3px solid #dce0d0;border-radius:11px;position:relative;overflow:hidden;touch-action:none}
+.trainingField:before{content:"";position:absolute;inset:5px;border:2px solid #ffffff65}
+.trainingGoal{position:absolute;left:28%;top:0;width:44%;height:32px;border:3px solid #fff;border-top:0;background:#ffffff10;display:grid;place-items:center;font-size:10px;font-weight:900;color:#fff;letter-spacing:1px}
+.defender{position:absolute;width:24px;height:24px;border-radius:50%;background:#e6eaf2;color:#152033;border:2px solid #1a2535;display:grid;place-items:center;font-size:8px;font-weight:1000;z-index:2;transform:translate(-50%,-50%);transition:left .09s linear,background .1s}
+.defender.alert{background:#ffc94d;box-shadow:0 0 8px #ffc94d88}.defender.frozen{background:#7eb0ff;box-shadow:0 0 8px #7eb0ff77}
+.trainee{position:absolute;width:24px;height:24px;border-radius:50%;background:#d7193f;border:2px solid #fff;box-shadow:0 2px 5px #0007;z-index:3;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:9px;font-weight:1000}
+.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:8px 0}
+.virtualJoy{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#4a5568,#1c2533);border:3px solid #7a8799;position:relative;touch-action:none;box-shadow:inset 0 3px 8px #0006}
+.virtualJoy:after{content:"";position:absolute;inset:8px;border:1px solid #ffffff20;border-radius:50%}
+.joyKnob{position:absolute;width:36px;height:36px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#eef0f4,#9aa6b6);border:2px solid #fff;box-shadow:0 2px 6px #0006;pointer-events:none}
+.actionbtn{min-width:100px;min-height:42px;background:linear-gradient(120deg,#e52b4c,#9c102a);border:0;border-radius:10px;color:#fff;font-weight:1000;font-size:12px;cursor:pointer}
+.meter{height:10px;background:#2e3744;border-radius:12px;overflow:hidden;margin:6px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#f2c86b,#54d69a);transition:width .18s}
+.gachaReveal{padding:16px;border-radius:11px;text-align:center;margin-top:8px;animation:revealIn .45s ease}
+.gachaReveal.common{background:linear-gradient(135deg,#36121e,#151923);border:2px solid #d7193f}
+.gachaReveal.legend{background:linear-gradient(135deg,#2a1040,#151923);border:2px solid #b66cff;box-shadow:0 0 20px #b66cff66}
+.gachaReveal.icon{background:linear-gradient(135deg,#3d2e08,#151923);border:2px solid #f2c86b;box-shadow:0 0 26px #f2c86b99}
+@keyframes revealIn{from{transform:scale(.78);opacity:0}to{transform:scale(1);opacity:1}}
+.overlay{position:fixed;inset:0;background:#000b;z-index:40;display:grid;place-items:center;padding:14px}
+.modal{width:min(380px,100%);padding:18px;border:1px solid #70566a;background:linear-gradient(145deg,#282231,#141923);border-radius:14px;text-align:center;box-shadow:0 14px 50px #000a}
+.modal .big{font-size:32px;font-weight:1000;color:var(--gold)}
+footer{text-align:center;padding:14px;color:#6e7888;font-size:9px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(5,1fr)}.side h3{grid-column:1/-1}.nav{flex-direction:column;padding:6px 2px;font-size:10px}.rightbox{order:3}.benchGrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">🔴 <b>맨유, 부동의 1위</b></div><div class="wallet"><span>🪙 <span id="coins">3,000</span> G</span><span>🏆 <span id="pts">0</span> PTS</span></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">THE ROAD TO GLORY</div><h1>맨유를 다시 정상으로.</h1></div><div class="season" id="seasonLabel">2026 / 2027 · NEW SEASON</div></div>
+<div class="layout">
+<aside class="panel side"><h3>MANAGER MENU</h3>
+<button class="nav active" data-page="home"><span>⌂</span>클럽 홈</button>
+<button class="nav" data-page="market"><span>✦</span>선수 영입</button>
+<button class="nav" data-page="squad"><span>♙</span>선수단</button>
+<button class="nav" data-page="tactics"><span>⚽</span>전술</button>
+<button class="nav" data-page="training"><span>🎮</span>훈련</button>
+</aside>
+<section class="panel center" id="content"></section>
+<aside class="panel rightbox"><h3>🏆 PREMIER LEAGUE</h3><div class="subtle" id="tableSub" style="margin-bottom:5px">시즌 개막</div><div id="miniTable"></div><button class="smallbtn" style="width:100%;margin-top:7px" onclick="showPage('table')">전체 순위 →</button></aside>
+</div>
+<footer>맨유, 부동의 1위 · YOUR CLUB, YOUR LEGACY</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const teams=[
+['아스널','ARS','#d71920'],['애스턴 빌라','AVL','#7a263a'],['본머스','BOU','#c8102e'],['브렌트퍼드','BRE','#c8102e'],['브라이턴','BHA','#0057b8'],['첼시','CHE','#034694'],['코벤트리','COV','#75b9e7'],['크리스털 팰리스','CRY','#1b458f'],['에버턴','EVE','#003399'],['풀럼','FUL','#eeeeee'],['헐 시티','HUL','#f5a623'],['입스위치','IPS','#2871b8'],['리즈','LEE','#f4d33f'],['리버풀','LIV','#c8102e'],['맨체스터 시티','MCI','#6caddf'],['맨체스터 유나이티드','MUN','#da1b32'],['뉴캐슬','NEW','#333333'],['노팅엄 포레스트','NFO','#e53233'],['선덜랜드','SUN','#ed1c24'],['토트넘','TOT','#132257']
+].map(t=>({name:t[0],abbr:t[1],color:t[2],p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));
+
+const basePlayers=[
+['센네 라멘스','GK',78],['누사이르 마즈라위','RB',81],['리산드로 마르티네스','CB',83],['마테이스 더리흐트','CB',83],['루크 쇼','LB',80],['코비 마이누','CDM',79],['유리 틸레만스','CDM',83],['마테우스 쿠냐','LW',84],['브루노 페르난데스','CAM',84],['브라이언 음뵈모','RW',84],['베냐민 세슈코','ST',82],['조슈아 지르크지','ST',79],['치도 오비','ST',68]
+];
+let squad=basePlayers.map(([n,p,o],i)=>({id:i+1,name:n,pos:p,ovr:o,level:1,copies:0,basic:true,rarity:'basic',evolutions:0}));
+
+const gacha=[
+['마테이스 더리흐트','CB',83,'맨유'],['브루노 페르난데스','CAM',84,'맨유'],['코비 마이누','CDM',79,'맨유'],['베냐민 세슈코','ST',82,'맨유'],['마테우스 쿠냐','LW',84,'맨유'],['브라이언 음뵈모','RW',84,'맨유'],['아마드 디알로','RW',81,'맨유'],['메이슨 마운트','CAM',79,'맨유'],['누사이르 마즈라위','RB',81,'맨유'],['리산드로 마르티네스','CB',83,'맨유'],['조슈아 지르크지','ST',79,'맨유'],['안드레 오나나','GK',82,'맨유'],['디오구 달로','RB',80,'맨유'],
+['웨인 루니','ST',108,'맨유 레전드'],['박지성','LM',104,'맨유 레전드'],['데이비드 베컴','RM',107,'맨유 레전드'],['에릭 칸토나','ST',110,'맨유 레전드'],['로이 킨','CDM',106,'맨유 레전드'],['라이언 긱스','LM',107,'맨유 레전드'],['폴 스콜스','CM',106,'맨유 레전드'],['게리 네빌','RB',102,'맨유 레전드'],['리오 퍼디난드','CB',105,'맨유 레전드'],['네마냐 비디치','CB',104,'맨유 레전드'],['에드윈 반 데 사르','GK',103,'맨유 레전드'],['올레 군나르 솔샤르','ST',101,'맨유 레전드'],
+['크리스티아누 호날두','LW',135,'월드 레전드'],['리오넬 메시','RW',136,'월드 레전드'],['킬리안 음바페','ST',133,'월드 레전드'],['네이마르','LW',128,'월드 레전드'],['엘링 홀란드','ST',130,'월드 레전드'],['손흥민','LW',126,'월드 레전드'],['라민 야말','RW',124,'월드 레전드'],['케빈 더브라위너','CAM',129,'월드 레전드'],['비르질 반 다이크','CB',127,'월드 레전드'],['모하메드 살라','RW',128,'월드 레전드'],['카림 벤제마','ST',125,'월드 레전드'],['즐라탄 이브라히모비치','ST',124,'월드 레전드'],['세르히오 라모스','CB',123,'월드 레전드'],['제라르 피케','CB',121,'월드 레전드'],['티보 쿠르투아','GK',122,'월드 레전드'],['알리송','GK',121,'월드 레전드'],['주드 벨링엄','CM',125,'월드 레전드'],['페드리','CM',122,'월드 레전드']
+];
+
+let coins=3000,played=0,roundIndex=0,wins=0,draws=0,losses=0,points=0,seasonYear=2026;
+let seasonSchedule=[],seasonOffers=[],formation='4-2-3-1',last=null;
+let matchBusy=false,matchSpeed=1,matchInterval=null,matchSec=0,matchResult=null,matchScore=[0,0];
+let trainingPlayer=0,trainee={x:50,y:88},trainingCounts={},enhancing=false;
+let pity={bronze:0,silver:0,gold:0,legend:0};
+let selectedSlot=null, selectedBench=null;
+
+const formationSets={
+'4-3-3':{f:[[20,15],[50,10],[80,15],[34,34],[50,28],[66,34],[18,62],[40,66],[60,66],[82,62],[50,86]],names:['LW','ST','RW','CM','CAM','CM','LB','CB','CB','RB','GK']},
+'4-2-3-1':{f:[[50,10],[20,26],[50,24],[80,26],[38,44],[62,44],[18,65],[40,69],[60,69],[82,65],[50,87]],names:['ST','LW','CAM','RW','CDM','CM','LB','CB','CB','RB','GK']},
+'3-5-2':{f:[[38,13],[62,13],[24,34],[40,30],[50,43],[60,30],[76,34],[25,66],[50,69],[75,66],[50,87]],names:['ST','ST','LM','CM','CDM','CM','RM','CB','CB','CB','GK']},
+'4-4-2':{f:[[36,13],[64,13],[18,34],[40,34],[60,34],[82,34],[18,65],[40,68],[60,68],[82,65],[50,87]],names:['ST','ST','LM','CM','CM','RM','LB','CB','CB','RB','GK']}
+};
+let lineupIds=[10,7,8,9,5,6,4,2,3,1,0];
+let squadSort='position';
+
+function round100(n){return Math.round(n/100)*100}
+function sellPriceOf(p){
+  let price;
+  if(p.basic){
+    price=100+Math.max(0,p.level-1)*400+(p.evolutions||0)*2000+(p.level>=4?(p.level-3)*400:0);
+  }else if(p.rarity&&p.rarity.includes('월드 레전드')){
+    price=3500+Math.max(0,p.level-1)*2800+(p.evolutions||0)*7000+(p.ovr-120)*150;
+  }else if(p.rarity&&p.rarity.includes('맨유 레전드')){
+    price=2200+Math.max(0,p.level-1)*2400+(p.evolutions||0)*5500+(p.ovr-100)*120;
+  }else{
+    price=Math.max(400,p.ovr*12+Math.max(0,p.level-1)*700+(p.evolutions||0)*2800);
+  }
+  return Math.max(100,round100(price));
+}
+function maxOvr(p){
+  if(p.rarity&&p.rarity.includes('월드 레전드'))return 250;
+  if(p.rarity&&p.rarity.includes('맨유 레전드'))return 230;
+  return 200;
+}
+function cardClass(p){
+  if(p.evolutions>=2)return 'evo2';
+  if(p.evolutions===1)return 'evo1';
+  if(p.rarity&&p.rarity.includes('월드 레전드'))return 'world';
+  if(p.rarity&&p.rarity.includes('맨유 레전드'))return 'legend';
+  if(p.level>=8)return 'gold';
+  if(p.level>=5)return 'silver';
+  return '';
+}
+function formClass(p){
+  if(!p)return '';
+  if(p.evolutions>=1)return 'evo1';
+  if(p.rarity&&p.rarity.includes('월드 레전드'))return 'world';
+  if(p.rarity&&p.rarity.includes('맨유 레전드'))return 'legend';
+  return '';
+}
+function acquire(p){
+  let found=squad.find(x=>x.name===p.name);
+  if(found){found.copies++;return '중복 카드! 진화 재료 +1'}
+  squad.push({id:Date.now()+Math.random(),name:p.name,pos:p.pos,ovr:p.ovr,level:1,copies:0,basic:false,rarity:p.rarity||'pack',evolutions:0});
+  return '신규 선수 영입!';
+}
+function makeSchedule(){
+  let op=teams.filter(t=>t.name!=='맨체스터 유나이티드').map(t=>t.name);
+  for(let i=op.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[op[i],op[j]]=[op[j],op[i]]}
+  seasonSchedule=[...op,...op];
+}
+function makeOffers(){
+  return [...gacha].sort(()=>Math.random()-.5).slice(0,3).map(p=>({name:p[0],pos:p[1],ovr:p[2],rarity:p[3],price:Math.max(2000,round100(p[2]*p[2]*(p[3].includes('레전드')?2.4:1.35)))}));
+}
+makeSchedule();seasonOffers=makeOffers();
+const clubStrength={'맨체스터 시티':98,'아스널':96,'리버풀':95,'첼시':91,'토트넘':90,'뉴캐슬':89,'브라이턴':87,'맨체스터 유나이티드':84,'애스턴 빌라':86,'에버턴':78,'크리스털 팰리스':78,'브렌트퍼드':77,'풀럼':76,'리즈':75,'선덜랜드':73,'코벤트리':72,'본머스':77,'노팅엄 포레스트':78,'헐 시티':70,'입스위치':69};
+function teamSort(){return [...teams].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||((clubStrength[b.name]||70)-(clubStrength[a.name]||70)))}
+function rank(){return teamSort().findIndex(t=>t.name==='맨체스터 유나이티드')+1}
+function avg(){return Math.round(squad.reduce((a,p)=>a+p.ovr,0)/Math.max(1,squad.length))}
+function lineupAvg(){let s=0,c=0;lineupIds.forEach(i=>{if(squad[i]){s+=squad[i].ovr;c++}});return c?Math.round(s/c):avg()}
+function badge(t){return `<span class="teamlogo" style="background:\( {t.color}"> \){t.abbr}</span>`}
+function updateSeasonLabel(){
+  let lab=\( ('#seasonLabel');if(lab)lab.textContent=` \){seasonYear} / ${seasonYear+1} · ${roundIndex===0?'NEW SEASON':roundIndex+'/38'}`;
+  let sub=\( ('#tableSub');if(sub)sub.textContent=` \){seasonYear}-${String(seasonYear+1).slice(-2)} · ${roundIndex}/38`;
+}
+function update(){
+  $('#coins').textContent=coins.toLocaleString();
+  $('#pts').textContent=points;
+  $('#miniTable').innerHTML=teamSort().map((t,i)=>`<div class="rankrow \( {t.name==='맨체스터 유나이티드'?'me':''}"><span class="ranknum"> \){i+1}</span>\( {badge(t)}<span class="teamname"> \){t.name}</span><b>${t.pts}</b></div>`).join('');
+  updateSeasonLabel();
+}
+function opponentForNext(){return teams.find(t=>t.name===seasonSchedule[roundIndex])}
+
+function showPage(page){
+  if(matchBusy)return;
+  document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  let c=$('#content');
+  if(page==='home'){
+    let opp=opponentForNext();
+    c.innerHTML=`<div class="hero"><div class="heroInner"><img class="crest" src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" alt="" onerror="this.style.display='none'"><h2>MANCHESTER UNITED</h2><p>GLORY GLORY MAN UNITED</p></div></div>
+    <div class="stats"><div class="stat"><small>리그 순위</small><strong class="redText">\( {rank()}위</strong></div><div class="stat"><small>승점</small><strong> \){points}</strong></div><div class="stat"><small>선발 OVR</small><strong>\( {lineupAvg()}</strong></div><div class="stat"><small>전적</small><strong> \){wins}승 ${draws}무 ${losses}패</strong></div></div>
+    <div class="match"><div class="club"><span class="mark">🔴</span>MAN UTD</div><div class="vs">VS</div><div class="club"><span class="mark">⚔️</span>${opp.name}</div></div>
+    <button class="primary" onclick="startMatch()">⚽ 경기 시작</button>
+    <p class="subtle" style="text-align:center">\( {seasonYear}- \){String(seasonYear+1).slice(-2)} ${roundIndex+1}/38 · 승 1000G / 무 400G / 패 150G</p>
+    ${last?`<div class="notice">최근: \( {last.a}: \){last.b} \( {last.label} + \){last.reward}G</div>`:''}`;
+  }
+  if(page==='market'){
+    c.innerHTML=`<div class="pagehead"><h2>✦ 선수 영입</h2><b style="color:var(--gold)">${coins.toLocaleString()} G</b></div>
+    <div class="hero" style="height:100px"><div class="heroInner"><div style="font-size:28px">🎁</div><h2 style="font-size:18px">PLAYER PACK</h2></div></div>
+    <div class="packGrid">
+      <div class="packBox bronze" onclick="buyPack('bronze')"><span class="emoji">📦</span><div class="label">브론즈</div><div class="price">500G</div><div class="pity">${pity.bronze}/15</div></div>
+      <div class="packBox silver" onclick="buyPack('silver')"><span class="emoji">🗃️</span><div class="label">실버</div><div class="price">1,500G</div><div class="pity">${pity.silver}/8</div></div>
+      <div class="packBox gold" onclick="buyPack('gold')"><span class="emoji">🏆</span><div class="label">골드</div><div class="price">4,000G</div><div class="pity">${pity.gold}/4</div></div>
+      <div class="packBox legend" onclick="buyPack('legend')"><span class="emoji">👑</span><div class="label">레전드</div><div class="price">10,000G</div><div class="pity">${pity.legend}/2</div></div>
+    </div>
+    <div class="stat"><small>추천 선수</small><div class="offerGrid">\( {seasonOffers.map((p,i)=>`<div class="offer"><small> \){p.rarity}</small><b>\( {p.name}</b><div> \){p.ovr}</div><button class="smallbtn" onclick="buyOffer(\( {i})"> \){p.price.toLocaleString()}G</button></div>`).join('')}</div></div>
+    <div id="drawResult"></div>`;
+  }
+  if(page==='squad'){
+    let posOrder=['GK','CB','LB','RB','CDM','CM','CAM','LM','LW','RM','RW','ST'];
+    let ordered=[...squad].sort((a,b)=>squadSort==='ovr'?b.ovr-a.ovr:squadSort==='level'?b.level-a.level:squadSort==='name'?a.name.localeCompare(b.name):posOrder.indexOf(a.pos)-posOrder.indexOf(b.pos)||b.ovr-a.ovr);
+    c.innerHTML=`<div class="pagehead"><h2>♙ 선수단</h2><b>평균 ${avg()} · 선발 ${lineupAvg()}</b></div>
+    <div class="tabs">
+      <button class="${squadSort==='position'?'selected':''}" onclick="squadSort='position';showPage('squad')">포지션</button>
+      <button class="${squadSort==='ovr'?'selected':''}" onclick="squadSort='ovr';showPage('squad')">OVR</button>
+      <button class="${squadSort==='level'?'selected':''}" onclick="squadSort='level';showPage('squad')">강화</button>
+      <button class="${squadSort==='name'?'selected':''}" onclick="squadSort='name';showPage('squad')">이름</button>
+    </div>
+    <div class="subtle">${squad.length}명 · 판매가 100단위 표시</div>
+    <div class="cards">${ordered.map(p=>{
+      let i=squad.indexOf(p);
+      let sp=sellPriceOf(p);
+      return `<div class="player \( {cardClass(p)}"><div class="pos"> \){p.pos} · \( {p.basic?'기본':p.rarity} · + \){Math.max(0,p.level-1)}\( {p.copies?' · 중'+p.copies:''}</div><h4> \){p.name}</h4><div class="ovr">${p.ovr}</div><div class="sellPrice">판매 ${sp.toLocaleString()}G</div>
+      <button class="smallbtn" style="width:100%;margin-top:4px" onclick="enhance(${i})">강화</button>
+      <button class="smallbtn" style="width:100%;margin-top:3px" onclick="sellPlayer(${i})">판매</button>
+      <button class="smallbtn" style="width:100%;margin-top:3px" onclick="evolve(${i})" ${p.copies<2||(p.evolutions||0)>=2?'disabled':''}>진화</button></div>`;
+    }).join('')}</div>`;
+  }
+  if(page==='tactics'){
+    renderTactics();
+  }
+  if(page==='training')renderTraining();
+  if(page==='table'){
+    c.innerHTML=`<div class="pagehead"><h2>🏆 순위</h2><span class="subtle">\( {seasonYear}- \){String(seasonYear+1).slice(-2)} ${roundIndex}/38</span></div>
+    <div class="table-row head"><span>#</span><span></span><span>클럽</span><span>P</span><span>W</span><span>D</span><span>PTS</span></div>
+    ${teamSort().map((t,i)=>`<div class="table-row \( {t.name==='맨체스터 유나이티드'?'me':''}"><span> \){i+1}</span>\( {badge(t)}<span class="teamnamefull"> \){t.name}</span><span>\( {t.p}</span><span> \){t.w}</span><span>\( {t.d}</span><span><b> \){t.pts}</b></span></div>`).join('')}`;
+  }
+}
+
+function renderTactics(){
+  let set=formationSets[formation];
+  while(lineupIds.length<11)lineupIds.push(0);
+  lineupIds=lineupIds.slice(0,11);
+  let hint='선발을 클릭한 뒤 → 다른 선발 또는 벤치를 클릭하면 교체됩니다.';
+  if(selectedSlot!==null)hint=`선발 슬롯 ${selectedSlot+1} 선택됨. 바꿀 선수(선발/벤치)를 클릭하세요.`;
+  else if(selectedBench!==null)hint=`벤치 선수 선택됨. 넣을 선발 자리를 클릭하세요.`;
+  let html=`<div class="tacticsWrap">
+    <div class="pagehead"><h2>⚽ 전술 / 포메이션</h2></div>
+    <div class="tabs">\( {Object.keys(formationSets).map(f=>`<button class=" \){formation===f?'selected':''}" data-f="\( {f}"> \){f}</button>`).join('')}</div>
+    <div class="selHint" id="selHint">${hint}</div>
+    <div class="formationBoard" id="fboard">
+      ${set.f.map(([x,y],idx)=>{
+        let p=squad[lineupIds[idx]];
+        return `<div class="formationPlayer ${formClass(p)} \( {selectedSlot===idx?'selected':''}" data-slot=" \){idx}" style="left:\( {x}%;top: \){y}%">
+          <small>\( {set.names[idx]}</small> \){p?p.name.slice(0,6):'빈칸'}<b style="display:block;color:#a20f2c">${p?p.ovr:'-'}</b>
+        </div>`;
+      }).join('')}
+    </div>
+    <b style="font-size:11px">벤치 / 후보 (4열)</b>
+    <div class="benchGrid" id="benchGrid">
+      ${squad.map((p,i)=>{
+        let inXI=lineupIds.includes(i);
+        return `<div class="benchItem ${inXI?'inXI':''} \( {selectedBench===i?'selected':''}" data-bi=" \){i}"><b>\( {p.name}</b><br> \){p.pos} ${p.ovr}</div>`;
+      }).join('')}
+    </div>
+    <div class="subtle" style="margin-top:5px">선발 평균 <b>\( {lineupAvg()}</b> · 전체 <b> \){avg()}</b></div>
+  </div>`;
+  $('#content').innerHTML=html;
+  document.querySelectorAll('.tabs button[data-f]').forEach(btn=>{
+    btn.onclick=()=>{formation=btn.dataset.f;selectedSlot=null;selectedBench=null;renderTactics()};
+  });
+  document.querySelectorAll('.formationPlayer').forEach(el=>{
+    el.onclick=()=>onSlotClick(+el.dataset.slot);
+  });
+  document.querySelectorAll('.benchItem').forEach(el=>{
+    el.onclick=()=>onBenchClick(+el.dataset.bi);
+  });
+}
+function onSlotClick(idx){
+  if(selectedBench!==null){
+    lineupIds[idx]=selectedBench;
+    selectedSlot=null;selectedBench=null;
+    renderTactics();return;
+  }
+  if(selectedSlot===null){
+    selectedSlot=idx;renderTactics();return;
+  }
+  if(selectedSlot===idx){selectedSlot=null;renderTactics();return;}
+  let tmp=lineupIds[selectedSlot];
+  lineupIds[selectedSlot]=lineupIds[idx];
+  lineupIds[idx]=tmp;
+  selectedSlot=null;selectedBench=null;
+  renderTactics();
+}
+function onBenchClick(i){
+  if(lineupIds.includes(i)){
+    selectedSlot=lineupIds.indexOf(i);selectedBench=null;renderTactics();return;
+  }
+  if(selectedSlot!==null){
+    lineupIds[selectedSlot]=i;
+    selectedSlot=null;selectedBench=null;renderTactics();return;
+  }
+  if(selectedBench===i){selectedBench=null;renderTactics();return;}
+  selectedBench=i;selectedSlot=null;renderTactics();
+}
+
+function buyPack(kind){
+  const costs={bronze:500,silver:1500,gold:4000,legend:10000};
+  if(coins<costs[kind]){alert('코인 부족!');return}
+  coins-=costs[kind];pity[kind]++;
+  let forced=false;
+  const manL=gacha.filter(p=>p[3]==='맨유 레전드');
+  const worldL=gacha.filter(p=>p[3]==='월드 레전드');
+  const normal=gacha.filter(p=>!p[3].includes('레전드'));
+  let pool;
+  if(kind==='bronze'&&pity.bronze>=15){forced=true;pity.bronze=0;pool=[...manL,...worldL]}
+  else if(kind==='silver'&&pity.silver>=8){forced=true;pity.silver=0;pool=[...manL,...worldL]}
+  else if(kind==='gold'&&pity.gold>=4){forced=true;pity.gold=0;pool=[...manL,...worldL]}
+  else if(kind==='legend'&&pity.legend>=2){forced=true;pity.legend=0}
+  if(kind==='legend'){
+    let r=Math.random();
+    if(forced||r<0.40)pool=worldL;
+    else if(r<0.98)pool=manL;
+    else pool=normal;
+    if(forced)pity.legend=0;
+  }else if(!forced){
+    let r=Math.random();
+    if(kind==='bronze')pool=r<0.94?normal:r<0.985?manL:worldL;
+    else if(kind==='silver')pool=r<0.82?normal:r<0.96?manL:worldL;
+    else pool=r<0.55?normal:r<0.88?manL:worldL;
+  }
+  let p=pool[Math.floor(Math.random()*pool.length)];
+  if(p[3].includes('레전드'))pity[kind]=0;
+  revealPlayer(p,forced);
+}
+function revealPlayer(p,forced){
+  let result=acquire({name:p[0],pos:p[1],ovr:p[2],rarity:p[3]});
+  update();showPage('market');
+  let area=$('#drawResult');
+  let cls=p[3].includes('월드 레전드')?'icon':p[3].includes('맨유 레전드')?'legend':'common';
+  area.innerHTML=`<div class="gachaReveal common"><div class="big">?</div><div class="meter"><div class="fill" id="rf" style="width:0%"></div></div></div>`;
+  let n=0,t=setInterval(()=>{
+    n+=7;let f=$('#rf');if(f)f.style.width=n+'%';
+    if(n>=100){clearInterval(t);area.innerHTML=`<div class="gachaReveal \( {cls}"><div class="eyebrow"> \){p[3]}\( {forced?' · 천장':''}</div><div style="font-size:40px">✦</div><h2> \){p[0]}</h2><div class="ovr">\( {p[2]}</div><b> \){result}</b></div>`;update()}
+  },35);
+}
+function buyOffer(i){let p=seasonOffers[i];if(!p||coins<p.price){alert('코인 부족');return}coins-=p.price;alert(acquire(p));seasonOffers.splice(i,1);update();showPage('market')}
+
+function sellPlayer(i){
+  let p=squad[i];if(!p)return;
+  let price=sellPriceOf(p);
+  if(!confirm(`\( {p.name} 판매? ( \){price.toLocaleString()}G)`))return;
+  coins+=price;
+  squad.splice(i,1);
+  lineupIds=lineupIds.map(id=>id===i?0:(id>i?id-1:id));
+  trainingPlayer=Math.min(trainingPlayer,Math.max(0,squad.length-1));
+  update();showPage('squad');
+  alert(`+${price.toLocaleString()}G`);
+}
+function enhance(i){
+  if(enhancing)return;
+  let p=squad[i];if(p.level>=10){alert('이미 10강');return}
+  let fee=round100(200+Math.max(0,p.level-1)*200+(p.ovr>110?150:0));
+  if(coins<fee){alert('강화 '+fee+'G 필요');return}
+  coins-=fee;enhancing=true;update();
+  let rates=[1,1,1,.82,.68,.48,.28,.14,.07,.03];
+  let success=Math.random()<rates[Math.min(p.level-1,9)];
+  let ov=document.createElement('div');ov.className='overlay';
+  ov.innerHTML=`<div class="modal"><div class="eyebrow">강화</div><h2>${p.name}</h2><div class="big" id="en">...</div><p id="et">진행중</p><div class="meter"><div class="fill" id="ef"></div></div></div>`;
+  document.body.appendChild(ov);
+  let n=0,tm=setInterval(()=>{
+    n+=10;ov.querySelector('#ef').style.width=n+'%';
+    if(n>=100){
+      clearInterval(tm);
+      if(success){p.level=Math.min(10,p.level+1);p.ovr=Math.min(maxOvr(p),p.ovr+5);ov.querySelector('#en').textContent='SUCCESS';ov.querySelector('#et').textContent=`+${p.level-1} · ${p.ovr}`;ov.querySelector('#et').style.color='#54d69a'}
+      else{p.level=Math.max(1,p.level-2);p.ovr=Math.max(50,p.ovr-10);ov.querySelector('#en').textContent='FAIL';ov.querySelector('#et').textContent='2단계 하락';ov.querySelector('#et').style.color='#ff718a'}
+      setTimeout(()=>{ov.remove();enhancing=false;update();showPage('squad')},1300);
+    }
+  },45);
+}
+function evolve(i){
+  let p=squad[i];p.evolutions=p.evolutions||0;
+  if(!p||p.copies<2||p.evolutions>=2)return;
+  if(coins<500){alert('진화 500G 필요');return}
+  coins-=500;
+  let attempt=p.evolutions+1,chance=attempt===1?0.30:0.10;
+  let success=Math.random()<chance;
+  let consumed=false;
+  if(!success)consumed=Math.random()<0.5;
+  let ov=document.createElement('div');ov.className='overlay';
+  ov.innerHTML=`<div class="modal"><div class="eyebrow">진화 \( {attempt}차</div><div class="big" id="ea">✦</div><h2> \){p.name}</h2><p id="et">합치는 중...</p><div class="meter"><div class="fill" id="ef"></div></div></div>`;
+  document.body.appendChild(ov);
+  let n=0,tm=setInterval(()=>{
+    n+=7;ov.querySelector('#ef').style.width=n+'%';
+    if(n>=100){
+      clearInterval(tm);
+      if(success){
+        p.copies-=2;p.evolutions++;
+        p.ovr=Math.min(maxOvr(p),p.ovr+(attempt===2?20:10));
+        ov.querySelector('#ea').textContent='SUCCESS';
+        ov.querySelector('#et').innerHTML=`진화 성공! OVR +${attempt===2?20:10}<br>재료 카드 2장 소모`;
+        ov.querySelector('#et').style.color='#b88cff';
+      }else{
+        if(consumed)p.copies=Math.max(0,p.copies-1);
+        ov.querySelector('#ea').textContent='FAIL';
+        ov.querySelector('#et').innerHTML=consumed
+          ?'진화 실패!<br><b style="color:#ff718a">재료 카드 1장 파괴됨</b>'
+          :'진화 실패!<br><b style="color:#54d69a">재료 카드 보존됨</b>';
+      }
+      setTimeout(()=>{ov.remove();update();showPage('squad')},1600);
+    }
+  },40);
+}
+
+function calcProb(opp){
+  if(seasonYear===2026&&['맨체스터 시티','아스널','리버풀'].includes(opp.name))return {win:0,draw:0,loss:1};
+  let baseW=.22,baseD=.22,la=lineupAvg(),boost=0;
+  if(['코벤트리','선덜랜드','헐 시티'].includes(opp.name)){baseW=.42;baseD=.35}
+  if(la>=80)boost+=.03;if(la>=90)boost+=.05;if(la>=100)boost+=.06;if(la>=120)boost+=.08;if(la>=150)boost+=.1;
+  if(la>=200)return {win:1,draw:0,loss:0};
+  boost+=Math.max(0,seasonYear-2026)*.025;boost=Math.min(.78,boost);
+  let win=Math.min(.9,baseW+boost),draw=Math.max(.08,baseD-boost*.3);
+  return {win,draw,loss:Math.max(0,1-win-draw)};
+}
+function startMatch(){
+  if(matchBusy)return;matchBusy=true;matchSec=0;matchScore=[0,0];
+  let opp=opponentForNext(),probs=calcProb(opp),r=Math.random();
+  matchResult=r<probs.win?'win':r<probs.win+probs.draw?'draw':'loss';
+  if(seasonYear===2026&&['맨체스터 시티','아스널','리버풀'].includes(opp.name)&&matchResult==='win')matchResult='loss';
+  let opts={win:[[1,0],[2,0],[2,1],[3,0],[3,1],[3,2],[4,0],[4,1],[4,2]],draw:[[0,0],[1,1],[2,2],[3,3]],loss:[[0,1],[0,2],[1,2],[0,3],[1,3],[2,3],[0,4],[1,4],[2,4]]};
+  let ch=opts[matchResult][Math.floor(Math.random()*opts[matchResult].length)];
+  let goals=[];
+  for(let n=0;n<ch[0];n++)goals.push({t:[5,11,17,23,27][n]||28,team:0});
+  for(let n=0;n<ch[1];n++)goals.push({t:[7,13,19,25,29][n]||29,team:1});
+  goals.sort((a,b)=>a.t-b.t);
+  let home=formationSets[formation].f.map(([x,y],i)=>({x:12+y*.76,y:8+x*.82,role:formationSets[formation].names[i]}));
+  let away=formationSets['4-2-3-1'].f.map(([x,y],i)=>({x:88-y*.76,y:92-x*.82,role:formationSets['4-2-3-1'].names[i]}));
+  \( ('#content').innerHTML=`<div class="matchhead"><h2>🎥 감독모드</h2><div class="speedbar"> \){[1,2,4,10].map(s=>`<button class="\( {s===matchSpeed?'on':''}" onclick="setSpeed( \){s})">×${s}</button>`).join('')}</div></div>
+  <div class="scoreline"><span>🔴 MAN UTD</span><strong id="score">0 : 0</strong><span>${opp.name}</span></div>
+  <div class="subtle" style="display:flex;justify-content:space-between"><span>EPL</span><span class="clock" id="clock">00:00</span></div>
+  <div class="stadium" id="stadium"><div class="midcircle"></div><div class="box l"></div><div class="box r"></div><div class="goal l"></div><div class="goal r"></div><div class="ball" id="ball"></div></div>
+  <div class="commentary" id="commentary">킥오프!</div>`;
+  let field=$('#stadium');
+  home.forEach((p,i)=>{let e=document.createElement('div');e.className='actor home';e.id='h'+i;e.textContent=p.role.slice(0,2);field.appendChild(e)});
+  away.forEach((p,i)=>{let e=document.createElement('div');e.className='actor away';e.id='a'+i;e.textContent=p.role.slice(0,2);field.appendChild(e)});
+  curG=goals;curH=home;curA=away;curO=opp;
+  moveActors(0,home,away);
+  if(matchInterval)clearInterval(matchInterval);
+  matchInterval=setInterval(()=>tick(30),1000/matchSpeed);
+}
+function setSpeed(s){matchSpeed=s;document.querySelectorAll('.speedbar button').forEach(b=>b.classList.toggle('on',b.textContent==='×'+s));if(matchInterval){clearInterval(matchInterval);matchInterval=setInterval(()=>tick(30),1000/matchSpeed)}}
+let curG=[],curH=[],curA=[],curO=null;
+function tick(total){
+  matchSec++;$('#clock').textContent='00:'+String(matchSec).padStart(2,'0')+'/30';
+  moveActors(matchSec,curH,curA);
+  let g=curG.find(x=>x.t===matchSec);
+  if(g){matchScore[g.team]++;\( ('#score').textContent=matchScore[0]+' : '+matchScore[1]; \)('#commentary').textContent='⚽ GOAL! '+(g.team===0?'맨유':'상대');let st=$('#stadium');if(st){st.classList.remove('goalFlash');void st.offsetWidth;st.classList.add('goalFlash')}}
+  else if(matchSec===9)$('#commentary').textContent='측면 전개';
+  else if(matchSec===18)$('#commentary').textContent='중원 경합';
+  else if(matchSec===26)$('#commentary').textContent='막바지!';
+  if(matchSec>=total){clearInterval(matchInterval);matchInterval=null;finishMatch(curO)}
+}
+function moveActors(t,home,away){
+  let pc=Math.floor(t/3.2)%11,side=t%7<3.5;
+  let car=side?home[pc]:away[(pc+2)%11],tar=side?home[(pc+1)%11]:away[(pc+3)%11];
+  let b=(t%3.2)/3.2;b=b*b*(3-2*b);
+  let bx=car.x+(tar.x-car.x)*b,by=car.y+(tar.y-car.y)*b;
+  [...home,...away].forEach((p,i)=>{
+    let side2=i<11?1:-1,idx=i%11,ph=t*.1+idx*1.2;
+    let x=p.x+Math.sin(ph)*2.8+Math.sin(t*.06)*4*side2+(bx-50)*.07*side2;
+    let y=p.y+Math.cos(ph*.9)*2+(by-50)*.05;
+    x=Math.max(6,Math.min(94,x));y=Math.max(5,Math.min(95,y));
+    let el=document.getElementById((i<11?'h':'a')+idx);if(el){el.style.left=x+'%';el.style.top=y+'%'}
+  });
+  let ball=$('#ball');if(ball){ball.style.left=Math.max(6,Math.min(94,bx))+'%';ball.style.top=Math.max(5,Math.min(95,by))+'%'}
+}
+function finishMatch(opp){
+  matchBusy=false;played++;roundIndex++;
+  let a=matchScore[0],b=matchScore[1],reward=matchResult==='win'?1000:matchResult==='draw'?400:150,label=matchResult==='win'?'승리':matchResult==='draw'?'무승부':'패배';
+  let me=teams.find(t=>t.name==='맨체스터 유나이티드'),op=teams.find(t=>t.name===opp.name);
+  me.p++;op.p++;me.gf+=a;me.ga+=b;op.gf+=b;op.ga+=a;
+  if(a>b){wins++;points+=3;me.w++;me.pts+=3;op.l++}else if(a===b){draws++;points++;me.d++;me.pts++;op.d++;op.pts++}else{losses++;me.l++;op.w++;op.pts+=3}
+  let others=teams.filter(t=>t!==me&&t!==op).sort(()=>Math.random()-.5);
+  for(let j=0;j<others.length;j+=2){let x=others[j],y=others[j+1];if(!y)break;let d=((clubStrength[x.name]||70)-(clubStrength[y.name]||70))/18;let gx=Math.max(0,Math.min(4,Math.round(1.2+d*.6+(Math.random()-.5)*2.2)));let gy=Math.max(0,Math.min(4,Math.round(1.1-d*.5+(Math.random()-.5)*2.2)));x.p++;y.p++;x.gf+=gx;x.ga+=gy;y.gf+=gy;y.ga+=gx;if(gx>gy){x.w++;x.pts+=3;y.l++}else if(gx<gy){y.w++;y.pts+=3;x.l++}else{x.d++;y.d++;x.pts++;y.pts++}}
+  if(seasonYear===2026){let s=teamSort(),cut=s[14]?.pts??0;if(rank()<=15){me.pts=Math.max(0,cut-1);points=me.pts}}
+  coins+=reward;last={a,b,label,reward};update();
+  if(roundIndex>=38){
+    let fr=rank();
+    if(fr===1){\( ('#content').innerHTML=`<div class="result"><div style="font-size:56px;animation:championPop 1s infinite alternate">🏆</div><h1>CHAMPIONS</h1><div class="score"> \){points}점</div><button class="primary" onclick="showPage('home')">홈</button></div>`;return}
+    let pay=fr<=4?[0,10000,7000,5000,4000][fr]||2500:fr<=10?1500:800;
+    coins+=pay;let prev=seasonYear;seasonYear++;
+    teams.forEach(t=>Object.assign(t,{p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));wins=draws=losses=points=played=roundIndex=0;makeSchedule();seasonOffers=makeOffers();update();
+    \( ('#content').innerHTML=`<div class="result"><div style="font-size:42px">🔄</div><h2> \){prev} 시즌 종료</h2><p>\( {fr}위 · + \){pay.toLocaleString()}G</p><div class="notice">${seasonYear} 시즌 시작</div><button class="primary" onclick="showPage('home')">시작</button></div>`;return;
+  }
+  \( ('#content').innerHTML=`<div class="result"><div class="eyebrow"> \){roundIndex}/38</div><h2>\( {label}</h2><div class="score"> \){a} : \( {b}</div><div class="notice">+ \){reward}G</div><p>${rank()}위 · ${points}점</p><button class="primary" onclick="showPage('home')">다음</button></div>`;
+}
+
+let defenders=Array.from({length:5},(_,i)=>({x:50+(Math.random()-.5)*16,baseY:22+i*12,y:22+i*12,phase:Math.random()*6.28,speed:.8+Math.random()*.5,alert:false,pauseUntil:0}));
+const skills={'웨인 루니':'바이시클','박지성':'퍼스트터치','데이비드 베컴':'베컴페인트','에릭 칸토나':'칸토나턴','크리스티아누 호날두':'스텝오버','리오넬 메시':'라크로케타','네이마르':'엘라스티코','라민 야말':'라크로케타','손흥민':'컷인','킬리안 음바페':'더블터치','엘링 홀란드':'파워돌진','케빈 더브라위너':'스루페인트','브루노 페르난데스':'페인트패스','비르질 반 다이크':'피지컬'};
+let joyActive=false,defTimer=null;
+function renderTraining(){
+  let p=squad[trainingPlayer]||squad[0],sk=skills[p?.name]||'마르세유턴',jn=7+(trainingPlayer%18);
+  $('#content').innerHTML=`<div class="trainingWrap">
+    <div class="pagehead"><h2>🎮 개인기 훈련</h2><span class="subtle">골존 진입 시 +1</span></div>
+    <select style="width:100%;padding:7px;background:#10151e;color:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:6px" onchange="trainingPlayer=+this.value;renderTraining()">
+      \( {squad.map((x,i)=>`<option value=" \){i}" \( {i===trainingPlayer?'selected':''}> \){x.name} · ${x.pos} · ${x.ovr}</option>`).join('')}
+    </select>
+    <div class="trainingField" id="tf">
+      <div class="trainingGoal">GOAL ZONE</div>
+      \( {defenders.map((d,i)=>`<div class="defender" id="df \){i}" style="left:\( {d.x}%;top: \){d.y}%">DF</div>`).join('')}
+      <div class="trainee" id="tr" style="left:50%;top:88%">${jn}</div>
+    </div>
+    <div class="controls">
+      <div class="virtualJoy" id="vj"><div class="joyKnob" id="jk"></div></div>
+      <button class="actionbtn" onclick="doSkill()">${sk}</button>
+    </div>
+    <div class="stat"><small>${p.name} ${(trainingCounts[p.id]||0)}/10</small>
+      <div class="meter"><div class="fill" id="tf2" style="width:${Math.min(100,(trainingCounts[p.id]||0)*10)}%"></div></div>
+      <div class="subtle" id="tmsg">조이스틱 이동 · 기술로 수비 경직</div>
+    </div>
+  </div>`;
+  setupJoy();startDefs();
+}
+function setupJoy(){
+  const joy=\( ('#vj'),knob= \)('#jk');if(!joy)return;
+  const mv=e=>{
+    let r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    let len=Math.hypot(dx,dy),max=30;if(len>max){dx*=max/len;dy*=max/len}
+    knob.style.left=`calc(50% + ${dx}px)`;knob.style.top=`calc(50% + ${dy}px)`;
+    trainee.x=Math.max(8,Math.min(92,trainee.x+dx*.006));
+    trainee.y=Math.max(8,Math.min(92,trainee.y+dy*.006));
+    upTr();chkGoal();
+  };
+  joy.onpointerdown=e=>{joy.setPointerCapture(e.pointerId);joyActive=true;mv(e)};
+  joy.onpointermove=e=>{if(joyActive)mv(e)};
+  joy.onpointerup=joy.onpointercancel=()=>{joyActive=false;knob.style.left='50%';knob.style.top='50%'};
+}
+function startDefs(){
+  if(defTimer)clearInterval(defTimer);
+  defTimer=setInterval(()=>{
+    defenders.forEach((d,i)=>{
+      if(d.pauseUntil>Date.now()){let el=$('#df'+i);if(el){el.classList.add('frozen');el.classList.remove('alert');el.textContent='❄'}return}
+      d.phase+=.04*d.speed;
+      let tx=50+Math.sin(d.phase)*24+Math.sin(d.phase*1.5)*7;
+      let dist=Math.hypot((d.x-trainee.x)*.9,d.baseY-trainee.y);
+      d.alert=dist<15;
+      if(d.alert)d.x+=(trainee.x-d.x)*.048*d.speed;else d.x+=(tx-d.x)*.065;
+      d.x=Math.max(14,Math.min(86,d.x));d.y=d.baseY+Math.sin(d.phase*.5)*1.1;
+      let el=$('#df'+i);if(el){el.style.left=d.x+'%';el.style.top=d.y+'%';el.classList.toggle('alert',d.alert);el.classList.remove('frozen');el.textContent=d.alert?'!':'DF'}
+      if(Math.hypot((d.x-trainee.x)*.85,d.baseY-trainee.y)<4){trainee={x:50,y:90};upTr();let m=$('#tmsg');if(m)m.textContent='걸림! 리셋'}
+    });
+  },60);
+}
+function upTr(){let e=$('#tr');if(e){e.style.left=trainee.x+'%';e.style.top=trainee.y+'%'}}
+function chkGoal(){
+  if(trainee.y<9&&trainee.x>26&&trainee.x<74){
+    let p=squad[trainingPlayer],n=trainingCounts[p.id]||0;
+    if(n>=10){$('#tmsg').textContent='이미 +10';trainee={x:50,y:90};upTr();return}
+    trainingCounts[p.id]=n+1;p.ovr=Math.min(maxOvr(p),p.ovr+1);
+    \( ('#tmsg').textContent=`성공! +1 ( \){trainingCounts[p.id]}/10)`;
+    $('#tf2').style.width=(trainingCounts[p.id]*10)+'%';update();trainee={x:50,y:90};upTr();
+  }
+}
+function doSkill(){
+  let p=squad[trainingPlayer],sk=skills[p?.name]||'마르세유턴';
+  let near=defenders.reduce((b,d)=>Math.hypot(d.x-trainee.x,d.baseY-trainee.y)<Math.hypot(b.x-trainee.x,b.baseY-trainee.y)?d:b,defenders[0]);
+  if(Math.hypot(near.x-trainee.x,near.baseY-trainee.y)<22){near.pauseUntil=Date.now()+1200;trainee.y=Math.max(8,trainee.y-3)}
+  upTr();\( ('#tmsg').textContent=` \){sk}! 경직`;
+}
+
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{selectedSlot=null;selectedBench=null;showPage(b.dataset.page)}));
+update();showPage('home');
+</script>
+</body>
+  </html>
